@@ -20,7 +20,7 @@ const generateDetailedReportPage = (
     doc.fontSize(12).text("LAPORAN PENJUALAN HARIAN", { align: "center" });
     doc.fontSize(10).text(`${startDate} - ${endDate}`, { align: "center" });
     doc.text(
-      `Halaman: ${pageNum}`,
+      `${pageNum}`,
       doc.page.width - doc.page.margins.right - 50,
       50,
       { width: 50, align: "right" }
@@ -33,17 +33,15 @@ const generateDetailedReportPage = (
   let y = 120;
 
   for (const date in salesByDate) {
-    if (y > 700) {
-      doc.addPage();
-      pageNum++;
-      pageHeader();
-      y = 120;
-    }
-
-    doc.fontSize(10).text(date, doc.page.margins.left, y, { underline: true });
-    y += 15;
-
     if (salesByDate[date].dailyQty > 0) {
+      if (y > 700) {
+        doc.addPage();
+        pageNum++;
+        pageHeader();
+        y = 120;
+      }
+      doc.fontSize(10).text(date, doc.page.margins.left, y, { underline: true });
+      y += 15;
       const tableTop = y;
       doc.fontSize(8).text("Item Code", 50, tableTop);
       doc.text("Description", 150, tableTop);
@@ -84,9 +82,6 @@ const generateDetailedReportPage = (
         width: 50,
         align: "right",
       });
-      y += 20;
-    } else {
-      doc.fontSize(8).text("No sales on this day.", 50, y);
       y += 20;
     }
   }
@@ -129,7 +124,7 @@ const generateSummaryPage = (
   doc.fontSize(12).text("RANGKUMAN PENJUALAN HARIAN", { align: "center" });
   doc.fontSize(10).text(`${startDate} - ${endDate}`, { align: "center" });
   doc.text(
-    `Halaman: ${summaryPageNum}`,
+    `${summaryPageNum}`,
     doc.page.width - doc.page.margins.right - 50,
     50,
     { width: 50, align: "right" }
